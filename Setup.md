@@ -1,10 +1,12 @@
 This page outlines how to get the console set up and operational.
 
-### Basic Setup Steps
+## First Steps
 
 1. Clone the repo to a local directory of your choice. 
 2. Open a terminal window in this directory and create a new python virtualenv using `python -m venv .`
-3. Install the required libraries using pip and the requirements.txt file using `python -m pip install -r requirements.txt`
+3. Install the required libraries using pip and the requirements.txt file using `python -m pip install -r requirements.txt`. See below for more information.
+
+## Installing Dependencies
 
 ### Potential Netiface Installation Errors
 
