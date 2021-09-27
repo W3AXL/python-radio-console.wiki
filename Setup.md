@@ -32,6 +32,12 @@ Pip is not able to install pyaudio properly on windows, at least for me. I had t
 3. Download the correct pyaudio .whl file for your python installation from [this website](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio).
 4. Move the whl file to the console directory, and install using `pip install <pyaudio whl file>`
 
+### XCMP Keys for TRBO operation
+
+You'll need to obtain XCMP authentication keys to use this console with TRBO radios. These are normally distributed by Motorola for developers only. However, they can be found around the internet relatively easily, or within CPS itself if you know where to look.
+
+Currently, there's [a pastebin with XCMP keys](https://pastebin.com/kyhJ8FMi) that seems to work. Place these inside the `interface/xcmp_keys.sample.py` file and rename to `xcmp_keys.py`. The console should now launch without any import errors.
+
 ## Hardware
 ![Hardware Block Diagram](https://raw.githubusercontent.com/W3AXL/python-radio-console/master/media/console-hardware-diagram.png)
 
