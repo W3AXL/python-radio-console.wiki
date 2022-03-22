@@ -3,7 +3,7 @@ This page outlines how to get the console set up and operational.
 ## First Steps
 
 1. Clone the repo to a local directory of your choice. 
-2. Open a terminal window in this directory and create a new python virtualenv using `python -m venv .`
+2. Open a terminal window in this directory and create a new python virtualenv using `python3 -m venv .` If you have multiple python installations, make sure you're using python3.9 or greater.
 3. Install the required libraries using pip and the requirements.txt file using `python -m pip install -r requirements.txt`. See below for more information.
 
 ## Installing Dependencies
@@ -20,7 +20,9 @@ PyAudio is not included in `requirements.txt` because the installation process d
 
 #### On Linux
 
-Installing pyaudio on a linux system should be as easy as running `pip install pyaudio` with the virtual environment activated.
+Installing pyaudio on a linux system requires you to first build the portaudio library from source. See the portaudio documentation for information.
+
+Once portaudio is installed, pyaudio can be installed simple by running `pip install pyaudio` inside the python virtual environment.
 
 #### On Windows
 
