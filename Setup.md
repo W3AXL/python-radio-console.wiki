@@ -34,6 +34,12 @@ Pip is not able to install pyaudio properly on windows, at least for me. I had t
 3. Download the correct pyaudio .whl file for your python installation from [this website](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio).
 4. Move the whl file to the console directory, and install using `pip install <pyaudio whl file>`
 
+### libsamplerate installation for Linux
+
+The python `samplerate` package depends on the libsamplerate library. On Windows and Mac, it's included with the package, but it must be built from source on Linux.
+
+[See the libsamplerate GitHub](https://github.com/libsndfile/libsamplerate) for information on building libsamplerate.
+
 ### XCMP Keys for TRBO operation
 
 You'll need to obtain XCMP authentication keys to use this console with TRBO radios. These are normally distributed by Motorola for developers only. However, they can be found around the internet relatively easily, or within CPS itself if you know where to look.
