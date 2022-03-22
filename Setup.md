@@ -36,9 +36,7 @@ Pip is not able to install pyaudio properly on windows, at least for me. I had t
 
 ### libsamplerate installation for Linux
 
-The python `samplerate` package depends on the libsamplerate library. On Windows and Mac, it's included with the package, but it must be built from source on Linux.
-
-[See the libsamplerate GitHub](https://github.com/libsndfile/libsamplerate) for information on building libsamplerate.
+The python `samplerate` package depends on the libsamplerate library. On Windows and Mac, it's included with the package, but it must be installed manually on linux. For Debian-based systems the package is `libsamplerate0`.
 
 ### XCMP Keys for TRBO operation
 
