@@ -20,7 +20,7 @@ PyAudio is not included in `requirements.txt` because the installation process d
 
 #### On Linux
 
-Installing pyaudio on a linux system requires you to first build the portaudio library from source. See the portaudio documentation for information.
+Installing pyaudio on a linux system requires you to first build the portaudio library from source. [See the portaudio documentation](http://files.portaudio.com/docs/v19-doxydocs/compile_linux.html) for information.
 
 Once portaudio is installed, pyaudio can be installed simple by running `pip install pyaudio` inside the python virtual environment.
 
