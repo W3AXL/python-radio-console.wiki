@@ -74,10 +74,8 @@ Radio connections are defined in a JSON config file.
             "desc": "VHF XTL5000",
             "ctrlMode": "SB9600-XTL-O",
             "ctrlPort": "COM2",
-            "txDeviceIdx": 18,
-            "rxDeviceIdx": 4,
-            "sigMode": "MDC",
-            "sigId": "4597"
+            "txDev": "out1",
+            "rxDev": "mic1"
         }
     ]
 }
@@ -95,10 +93,8 @@ Radio connections are defined in a JSON config file.
     * `Soundcard-CM108`: CM108B/CM119 soundcard PTT control (for a generic radio. No control besides PTT will be available)
     * `Soundcard-VOX`: VOX-based PTT control. Same as above except relying on radio VOX circuit for PTT. Don't ever use this and I probably won't actually do it.
 * `ctrlPort`: Serial port the above interface is connected to. `COMx` for Windows, `/dev/ttySx` for linux.
-* `txDeviceIdx`: Index of the transmit audio device. Device indecies can be queried using `python server-runtime.py -ls`
-* `rxDeviceIdx`: Index of the receive audio device. Indecies can be queried using the above command.
-* `sigMode`: **To be implemented.** Planned encode/decode of MDC, QCII, DTMF, etc, without needing a radio to do it natively.
-* `sigId`: **To be implemented.** ID for the above signalling mode.
+* `txDev`: transmit audio device name. For linux, query device names with `aplay -L`. For windows, this is the name shown in the sound manager.
+* `rxDev`: receive audio device name. For linux, query device names with `arecord -L`. For windows, this is the name shown in the sound manager.
 
 To add more radios, just add more entries to the `RadioList`. Standard JSON formatting rules apply.
 
