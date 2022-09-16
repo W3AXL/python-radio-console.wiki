@@ -102,9 +102,11 @@ To add more radios, just add more entries to the `RadioList`. Standard JSON form
 
 The console client uses several new-ish javascript features, some of which require the webpage to be served over an SSL connection (in Chrome at least). It's annoying but I haven't found a workaround for this yet. The python server runtime starts its own https webserver, but it needs valid certificates otherwise the client-side portion will run into all kinds of issues.
 
-[You can generate your own CA & certificate using this answer from StackOverflow.](https://stackoverflow.com/a/60516812/1842613) You'll have to overwrite the existing keys & certs in the `certs/` folder of this repo, but if you use the same names everything should "just work."
+[You can generate your own CA & certificate using this answer from StackOverflow.](https://stackoverflow.com/a/60516812/1842613) You'll have to overwrite the existing keys & certs in the `certs/` folder of this repo, but if you use the same names everything should "just work." You'll then need to trust the root CA you made (the CA.pem file created from the link above) in your operating system as a trusted root certificate authority.
 
 Once you go through these annoying steps, the https connection should then work without a bunch of errors and issues. There's probably a better and more secure way to do this but for now I've also included the CA & cert files I used. If you don't care too much about the security implications of trusting a random CA from a Github repo, you can trust the localCA.pem authority in Chrome/Windows and things should work with minimal effort.
+
+Another important note - if you run multiple radio daemons from different server addresses, you'll need to generate a unique certificate for each address and use that in the daemon config.
 
 ## Running the Console
 
