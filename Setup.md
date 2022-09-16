@@ -24,6 +24,8 @@ Installing pyaudio on a linux system requires you to first build the portaudio l
 
 Once portaudio is installed, pyaudio can be installed simple by running `pip install pyaudio` inside the python virtual environment.
 
+I've run into some issues on Debian systems where PyAV can't find the `alsa` container - this is solved by [building PyAV from source](https://pyav.org/docs/stable/overview/installation.html#building-from-the-latest-source) and copying the resulting `av` folder into the root directory of this project.
+
 #### On Windows
 
 Pip is not able to install pyaudio properly on windows, at least for me. I had to follow the steps in [this StackOverflow answer](https://stackoverflow.com/a/55630212/1842613) to get it to work:
