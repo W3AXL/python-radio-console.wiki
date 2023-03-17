@@ -45,3 +45,34 @@ Rear J2 Connector
 | 9 | /BUSY (active-low BUSY) | /BUSY |
 
 ***
+
+## XTL5000/Astro Spectra W-Series Head
+
+### Hardware Required
+
+* SB9600 RIB
+* Bidirectional Soundcard (Speaker & Mic Connections)
+
+### Connector Pinouts
+
+J5/J6 Accessory Connector (W-series TIB)
+
+<img src="https://user-images.githubusercontent.com/29879554/225783861-fe99ccf6-19f3-48ac-99c9-be5df1cbf96b.png" height="256px" />
+
+### Mic/Speaker Connections
+
+| Pin | Description | Soundcard Connection |
+| ----------- | ----------- | ----------- |
+| 2 | FLT AUD SHLD | Mic Ground |
+| 6 | FLT AUDIO | Mic In |
+| 11 | MIC HI | Speaker/Headphones Out |
+| 12 | MIC LO | Speaker/Headphones Ground |
+
+### SB9600 Connections
+
+| Pin | Description | RIB Connection
+| ----------- | ----------- | ----------- |
+| 5 | BUS+ | BUS+ |
+| 14 | BUS- | BUS- |
+| 21 | BUS SHLD | Ground |
+| 23 | BUSY | BUSY |
