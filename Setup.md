@@ -64,22 +64,90 @@ I used a cheapo USB soundcard with mic & headphone plugs. Wire RX audio from the
 #### A note on mic audio input
 Currently this console controls PTT by sending the SB9600 command for a PTT button press. On the radio I tested with (an XTL5000 with an O5 head), mic audio could only be input to the radio via the front microphone connector. The MIC_IN pin on the radio's TIB was disabled, and AUX_MIC/AUX_TX require a hardware signal (AUX_PTT) to be triggered before they get enabled.
 
-## Configuration File
-Radio connections are defined in a JSON config file.
+## Configuration Files
+### Client Configuration
+Radio connections for the console client are defined in radios.json inside the `console-client/` directory:
 
-`config.json`:
+`radios.json`:
 ```
 {
     "RadioList": [
         {
-            "name": "Desk VHF XTL",
-            "desc": "VHF XTL5000",
-            "ctrlMode": "SB9600-XTL-O",
-            "ctrlPort": "COM2",
-            "txDev": "out1",
-            "rxDev": "mic1"
+            "name": "Motorola XTL",
+            "address": "1.2.3.4",
+            "port": 9501,
+            "color": "blue"
+        },
+        {
+            "name": "Motorola XPR",
+            "address": "5.6.7.8",
+            "port": 9502,
+            "color": "purple"
         }
     ]
+}
+```
+
+### Daemon Configuration
+Each daemon expects a config json file, passed with the `-c` parameter, formatted as follows:
+
+`config.json`:
+```
+{
+    "Radio":
+    {
+        "name": "Testbed W9",
+        "desc": "S-Split XTL5000",
+        "ctrlMode": "Motorola-W9",
+        "ctrlPort": "/dev/ttyUSB0",
+        "txDev": "plughw:CARD=Set,DEV=0",
+        "rxDev": "plughw:CARD=Set,DEV=0",
+        "chanLookup":
+        {
+            "YB 70SPX": "W9YB 70cm Simplex"
+        },
+        "zoneLookup":
+        {
+            "Z1": "Zone 1: Testing"
+        },
+        "btnBinding":
+        {
+            "btn_top_1": "MON",
+            "btn_top_2": "",
+            "btn_top_3": "SCAN",
+            "btn_top_4": "PWR",
+            "btn_top_5": "DIR",
+            "btn_top_6": "",
+            "btn_kp_1": "",
+            "btn_kp_2": "",
+            "btn_kp_3": "",
+            "btn_kp_4": "",
+            "btn_kp_5": "",
+            "btn_kp_6": "",
+            "btn_kp_7": "",
+            "btn_kp_8": "",
+            "btn_kp_9": "",
+            "btn_kp_*": "RCL",
+            "btn_kp_0": "",
+            "btn_kp_#": "NUIS",
+            "btn_home": "HOME",
+            "btn_sel": "SEL"
+        },
+        "softkeyList": [
+            "MON",
+            "NUIS",
+            "PWR",
+            "SCAN",
+            "DIR",
+            "CALL",
+            "PAGE",
+            "PHONE",
+            "RCL",
+            "SEL"
+        ]
+    },
+    "Certfile": "certs/private/testbed.w3axl.com.crt",
+    "Keyfile": "certs/private/testbed.w3axl.com.key"
 }
 ```
 
@@ -87,18 +155,19 @@ Radio connections are defined in a JSON config file.
 * `desc`: Radio description. Not used anywhere yet, but might be at some point. Can be blank I suppose.
 * `ctrlMode`: Radio control mode. Options are
   * **Implemented**:
-    * `SB9600-XTL-O`: XTL5000 with O5 control head
+    * `Motorola-O5`: XTL5000/2500 or APX with O5 control head
+    * `Motorola-W9`: XTL5000/Astro Spectra with W9 control head
   * **Planned**:
-    * `SB9600-XTL-W`: XTL5000 with W9 control head
-    * `SB9600-MCS-3`: MCS2000 with model 3 control head
-    * `SB9600-AS-W`: Astro spectra with W9 control head (will probably just work with the XTL W profile)
+    * `Motorola-M3`: MCS2000 with model 3 control head
     * `Soundcard-CM108`: CM108B/CM119 soundcard PTT control (for a generic radio. No control besides PTT will be available)
     * `Soundcard-VOX`: VOX-based PTT control. Same as above except relying on radio VOX circuit for PTT. Don't ever use this and I probably won't actually do it.
 * `ctrlPort`: Serial port the above interface is connected to. `COMx` for Windows, `/dev/ttySx` for linux.
 * `txDev`: transmit audio device name. For linux, query device names with `aplay -L`. For windows, this is the name shown in the sound manager.
 * `rxDev`: receive audio device name. For linux, query device names with `arecord -L`. For windows, this is the name shown in the sound manager.
-
-To add more radios, just add more entries to the `RadioList`. Standard JSON formatting rules apply.
+* `chanLookup` & `zoneLookup` (optional): these are lookup tables to allow for mapping shorter text strings to longer ones (for limited-display radios). Case-insensitive, and zone text will match before channel text. Play around with it to figure out the quirks.
+* `btnBinding` (W9 only): this is used to map desired softkeys to physical buttons on the W9 control head. Make sure this matches the radio's control head programming. Button names & their hex code mappings can be found at the top of `interface/motorola.py`
+* `softkeyList` (W9 only): this is used to specify a list of scrollable softkeys. Together with the `btnBinding` above, this allows for softkey control of a radio that does not normally support softkeys.
+* `certfile` & `keyfile`: used for HTTPS websocket & webRTC connections, see the section below for information on how to generate these
 
 ## HTTPS certificates for a locally-hosted server
 
