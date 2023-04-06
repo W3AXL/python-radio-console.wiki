@@ -177,9 +177,11 @@ The console client uses several new-ish javascript features, some of which requi
 
 Once you go through these annoying steps, the https connection should then work without a bunch of errors and issues. There's probably a better and more secure way to do this but for now I've also included the CA & cert files I used. If you don't care too much about the security implications of trusting a random CA from a Github repo, you can trust the localCA.pem authority in Chrome/Windows and things should work with minimal effort.
 
-Another important note - if you run multiple radio daemons from different server addresses, you'll need to generate a unique certificate for each address and use that in the daemon config.
+**Another important note** - the server addresses you specify when generating these certificates must match exactly what you type in the address bar. I.E. if you're using IP addresses, make sure they match. Same goes for domains. This also means if you run multiple radio daemons from different server addresses, you'll need to generate a unique certificate for each address and use that in it's specific daemon config.
 
 ## Running the Console
+
+**THIS IS ALL OUTDATED FOR VERSION 2 OF THE CONSOLE, I WILL UPDATE THIS EVENTUALLY**
 
 Okay, you've got your hardware set up, a configuration file made, and the certs for the console configured. How do we actually use the damn thing?
 
