@@ -65,8 +65,8 @@ J5/J6 Accessory Connector (W-series TIB)
 | ----------- | ----------- | ----------- |
 | 2 | FLT AUD SHLD | Mic Ground |
 | 6 | FLT AUDIO | Mic In |
-| 11 | MIC HI | Speaker/Headphones Out |
-| 12 | MIC LO | Speaker/Headphones Ground |
+| 11 | MIC LO | Speaker/Headphones Ground |
+| 12 | MIC HI | Speaker/Headphones Out |
 
 ### SB9600 Connections
 
