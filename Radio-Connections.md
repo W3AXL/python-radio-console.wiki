@@ -76,3 +76,35 @@ J5/J6 Accessory Connector (W-series TIB)
 | 14 | BUS- | BUS- |
 | 21 | BUS SHLD | Ground |
 | 23 | BUSY | BUSY |
+
+***
+
+## MCS2000 M3 (Two-line) Control Head
+
+### Hardware Required
+
+* SB9600 RIB
+* Bidirectional Soundcard (Speaker & Mic Connections)
+
+### Connector Pinouts
+
+Bottom DB25 Accessory Connector
+
+<img src="https://user-images.githubusercontent.com/29879554/234288082-187a0aa5-1dff-4aad-9dbb-7dc349b4c718.png" height="256px" />
+
+### Mic/Speaker Connections
+
+| Pin | Description | Soundcard Connection |
+| ----------- | ----------- | ----------- |
+| 10 | ANALOG GND | Mic & Speaker Ground |
+| 11 | FLT AUD OUT | Mic In |
+| 13 | MIC IN | Speaker/Headphones Out |
+
+### SB9600 Connections
+
+| Pin | Description | RIB Connection
+| ----------- | ----------- | ----------- |
+| 4 | DIGITAL GND | Ground |
+| 5 | BUSY | /BUSY |
+| 6 | BUS+ | BUS+ |
+| 18 | BUS- | BUS- |
